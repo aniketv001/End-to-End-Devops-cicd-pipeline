@@ -59,7 +59,7 @@ pipeline {
                 echo 'Deploying to Kubernetes...'
                 sh '''
                     kubectl apply -f k8s/namespace.yaml
-                    sed -i "s|aniket030/devops-flask-app:latest|${IMAGE_NAME}:${IMAGE_TAG}|g" k8s/deployment.yaml
+                    sed -i.bak "s|aniket030/devops-flask-app:latest|${IMAGE_NAME}:${IMAGE_TAG}|g" k8s/deployment.yaml
                     kubectl apply -f k8s/deployment.yaml
                     kubectl apply -f k8s/service.yaml
                 '''
