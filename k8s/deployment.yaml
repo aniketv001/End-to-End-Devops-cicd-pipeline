@@ -22,7 +22,7 @@ spec:
     spec:
       containers:
         - name: devops-flask-app
-          image: dockerhubuser/devops-flask-app:latest
+          image: aniket030/devops-flask-app:latest
           imagePullPolicy: Always
           ports:
             - containerPort: 5000

@@ -4,7 +4,7 @@ pipeline {
     environment {
         PATH = "/usr/local/bin:/opt/homebrew/bin:${env.PATH}"
         DOCKERHUB_CREDENTIALS = credentials('dockerhub-creds')
-        IMAGE_NAME = 'dockerhubuser/devops-flask-app'
+        IMAGE_NAME = 'aniket030/devops-flask-app'
         IMAGE_TAG = "${env.BUILD_NUMBER}"
         LATEST_TAG = "latest"
     }
@@ -59,7 +59,7 @@ pipeline {
                 echo 'Deploying to Kubernetes...'
                 sh '''
                     kubectl apply -f k8s/namespace.yaml
-                    sed -i "s|dockerhubuser/devops-flask-app:latest|${IMAGE_NAME}:${IMAGE_TAG}|g" k8s/deployment.yaml
+                    sed -i "s|aniket030/devops-flask-app:latest|${IMAGE_NAME}:${IMAGE_TAG}|g" k8s/deployment.yaml
                     kubectl apply -f k8s/deployment.yaml
                     kubectl apply -f k8s/service.yaml
                 '''

@@ -1,7 +1,7 @@
 #!/bin/bash
 set -e
 
-IMAGE_NAME="dockerhubuser/devops-flask-app"
+IMAGE_NAME="aniket030/devops-flask-app"
 IMAGE_TAG="latest"
 
 echo "Building Docker image..."
